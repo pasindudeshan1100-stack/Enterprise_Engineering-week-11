@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -29,7 +30,11 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<ProductDTO> getAll() {
-        return List.of();
+        Iterable<PrductEntity> ProductEntity = repository.findAll();
+        ArrayList<ProductDTO> ProductList = new ArrayList<>();
+        ProductEntity.forEach(prductEntity -> ProductList.add(mapper.convertValue(prductEntity, ProductDTO.class)));
+
+        return ProductList;
     }
 
     @Override

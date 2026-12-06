@@ -5,6 +5,8 @@ import com.icet.dto.ProductDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @CrossOrigin
 @RequestMapping("/product")
@@ -17,5 +19,8 @@ public class ProductController {
     public void addProduct(@RequestBody ProductDTO productDTO){
         service.addProduct(productDTO);
     }
-
+    @GetMapping("/all")
+     public List<ProductDTO> All(){
+        return service.getAll();
+     }
 }
