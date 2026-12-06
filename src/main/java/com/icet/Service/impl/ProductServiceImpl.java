@@ -5,11 +5,14 @@ import com.icet.Service.ProductService;
 import com.icet.dto.ProductDTO;
 import com.icet.entity.PrductEntity;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -43,7 +46,10 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<ProductDTO> getById(String id) {
-        return List.of();
+    public List<ProductDTO> getById(Integer id) {
+        ModelMapper modelMapper=new ModelMapper();
+
+        return Collections.singletonList(modelMapper.map(repository.findById(id), ProductDTO.class));
     }
+
 }

@@ -9,5 +9,5 @@ public interface ProductService {
     void updateProduct(ProductDTO productDTO);
     List<ProductDTO> getAll();
     List<ProductDTO> getByName(String name);
-    List<ProductDTO> getById(String id);
+    List<ProductDTO> getById(Integer id);
 }
