@@ -1,0 +1,21 @@
+package com.icet.Controller;
+
+import com.icet.Service.ProductService;
+import com.icet.dto.ProductDTO;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@CrossOrigin
+@RequestMapping("/product")
+@RequiredArgsConstructor
+public class ProductController {
+
+    private  final ProductService service;
+
+    @PostMapping("/add")
+    public void addProduct(@RequestBody ProductDTO productDTO){
+        service.addProduct(productDTO);
+    }
+
+}
