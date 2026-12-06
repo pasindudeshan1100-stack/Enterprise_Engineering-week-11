@@ -18,6 +18,8 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService {
 
+    ModelMapper modelMapper=new ModelMapper();
+
     private final ProductRepository repository;
     private  final ObjectMapper mapper;
 
@@ -42,12 +44,13 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public List<ProductDTO> getByName(String name) {
-        return List.of();
+
+        return Collections.singletonList(modelMapper.map(repository.findByName(name), ProductDTO.class));
     }
 
     @Override
     public List<ProductDTO> getById(Integer id) {
-        ModelMapper modelMapper=new ModelMapper();
+
 
         return Collections.singletonList(modelMapper.map(repository.findById(id), ProductDTO.class));
     }

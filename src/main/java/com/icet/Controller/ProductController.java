@@ -27,4 +27,8 @@ public class ProductController {
      public List<ProductDTO> searchById(@PathVariable Integer id){
         return  service.getById(id);
      }
+     @GetMapping("/find-by-name/{name}")
+     public List<ProductDTO> searchByName(@PathVariable String name){
+        return service.getByName(name);
+     }
 }
